@@ -80,6 +80,11 @@ telemetri/sik_config.py	SiK telsizlerini AT/RT komutlarıyla profil dosyasından
 telemetri/link_budget.py	433 / 915 MHz serbest uzay link bütçesi, fade margin, Fresnel yarıçapı
 telemetri/fake_vehicle.py	Donanımsız masa testi için sentetik MAVLink kaynağı (mesafeye bağlı kanal modeli, TIMESYNC yanıtı)
 telemetri/linkstats.py	Saf Python yardımcıları: kayıp sayacı, SiK dönüşümleri, istatistik, FSPL
+telemetri/channel_sim.py	Sentetik Gilbert-Elliott burst-loss ve mesafeye bağlı FSPL kanal simülatörü (433/868/915 MHz)
+telemetri/html_report.py	CSV veya simülasyon verisinden harici kütüphanesiz inline-SVG HTML rapor (%2 hedef eşik çizgisiyle)
+telemetri/mission_check.py	Görev yüklemeden önce CSV waypoint irtifa, geofence ve tekrar kontrolü
+telemetri/antenna_tradeoff.py	433/868/915 MHz güç ve anten karşılaştırma tablosu (teorik menzil, %60 Fresnel, dipol λ/2)
+telemetri/replay_to_html.py	Tek komutla sentetik simülasyon → analiz → HTML rapor → görev kontrolü akışı
 Paket kaybı nasıl ölçülüyor?
 MAVLink'te her bileşen gönderdiği her pakette 8 bitlik seq alanını bir artırır. Alıcı tarafta
 (sysid, compid) başına son seq tutulur; seq atlaması kaybolan paket sayısını verir

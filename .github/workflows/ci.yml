@@ -21,6 +21,9 @@ jobs:
           python -m telemetri.html_report sim_logs/sim_433mhz.csv sim_logs/sim_915mhz.csv --out reports/telemetry_report.html
           test -s reports/telemetry_report.html
           python -m telemetri.mission_check config/example_mission.csv
+          python -m telemetri.antenna_tradeoff --markdown
+          python -m telemetri.replay_to_html --out-dir demo_bundle --duration-s 25
+          test -s demo_bundle/reports/telemetry_report.html
       - name: Bench test (fake vehicle -> monitor -> analyze)
         run: DUR=10 bash scripts/bench_test.sh
       - uses: actions/upload-artifact@v4
