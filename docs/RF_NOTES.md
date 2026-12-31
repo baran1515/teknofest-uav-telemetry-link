@@ -32,7 +32,7 @@ SiK telsizlerde RADIO_STATUS ham değerdir: `dBm ≈ ham / 1.9 − 127`, `SNR �
 | Kullanılabilir bant | dar (433,05–434,79 MHz) | geniş (bölgeye bağlı) |
 | Yerel mevzuat | KMC sınırları (güç) kontrol edilmeli | Türkiye'de lisanssız kullanım bant planına göre kontrol edilmeli; alternatif 868 MHz |
 
-## 3. Sahada Yapılan İyileştirmeler (kontrol listesi)
+## 3. İyileştirme Kontrol Listesi (simülasyon ve kısa menzil doğrulama testleri için)
 
 1. **Anten polarizasyonu:** hava ve yer antenleri aynı (dikey) polarizasyonda.
 2. **Yer anteninin yüksekliği:** Fresnel bölgesi için tripod ile yükseltme.

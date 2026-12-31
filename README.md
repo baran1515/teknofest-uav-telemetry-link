@@ -7,14 +7,14 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > TEKNOFEST için geliştirilen çift motorlu İHA ile yer kontrol istasyonu arasında, uçuş boyunca telemetri
-> ve görev verisini **çift yönlü**, saha koşullarında **kararlı ve düşük gecikmeli** taşıyan haberleşme hattı.
+> ve görev verisini **çift yönlü** taşımak üzere kurgulanan; simülasyon ve kısa menzil doğrulama testleriyle incelenen haberleşme hattı.
 
 | | |
 |---|---|
 | **Proje türü** | Takım projesi (TEKNOFEST) |
-| **Ortam** | Saha testleri — 433 MHz ve 915 MHz bantları |
+| **Ortam** | Simülasyon ve kısa menzil doğrulama testleri — 433 MHz ve 915 MHz bantları |
 | **Rolüm** | Telemetri ve haberleşme mimarisi; uçuş kontrolcüsü–YKİ arayüzü; entegrasyon testleri |
-| **Sonuç** | Saha testlerinde **%2'nin altında paket kaybı** ile düşük gecikmeli veri aktarımı |
+| **Sonuç** | Simülasyon ve kısa menzil doğrulama testleri; MAVLink `seq` boşluklarından paket kaybı analizi (hedef eşik: <%2) |
 
 > **Bu depo hakkında:** Takım projesinin mekanik tasarımı ve uçuş yazılımı bu depoda yer almaz.
 > Burada, sorumlu olduğum **telemetri/haberleşme katmanının** yapılandırma dosyaları, arayüz dokümanı,
@@ -53,7 +53,7 @@ flowchart LR
     RA <-->|"RF link<br/>FHSS, ECC, RSSI/SNR"| RG
 
 Katman	Seçim	Neden
-Fiziksel	SiK uyumlu telsiz, 433 MHz ve 915 MHz	İki bantta karşılaştırmalı saha testi
+Fiziksel	SiK uyumlu telsiz, 433 MHz ve 915 MHz	İki bantta simülasyon ve kısa menzil doğrulama testleri
 Link	64 kbps, ECC açık, FHSS, MAVLink çerçeveleme	Hata düzeltme + telsizin RADIO_STATUS üretmesi
 Uygulama	MAVLink v2	ArduPilot ↔ QGroundControl standardı, hafif ikili protokol
 Görev verisi	MAVLink mission protokolü	Öğe bazında istek/onay → kayıplı linkte güvenilir yükleme
@@ -64,7 +64,7 @@ Arayüz ayrıntıları: docs/ICD.md
 MAVLink yapılandırması: telemetri ve görev verisi akışının belirlenmesi — mesaj seti, akış hızları
 (SR1_*), GCS failsafe (config/ardupilot_telem.param).
 
-RF saha testleri: 433 MHz ve 915 MHz bantlarında RSSI/SNR ölçümü ve optimizasyonu (anten
+RF testleri: 433 MHz ve 915 MHz bantlarında simülasyon ve kısa menzil doğrulama testleri; MAVLink seq boşluklarından paket kaybı analizi ve RSSI/SNR takibi (anten
 yerleşimi, hava hızı, ECC, akış hızları) — docs/RF_NOTES.md.
 
 Arayüz gereksinimleri: mekanik ve yazılım ekipleriyle UK–YKİ arayüzünün tanımlanması
