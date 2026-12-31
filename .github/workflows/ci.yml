@@ -15,6 +15,12 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - name: Unit tests
         run: python -m pytest -q tests
+      - name: Synthetic RF channel sim, HTML report & mission validator
+        run: |
+          python -m telemetri.channel_sim --bands 433 868 915 --duration-s 40 --out-dir sim_logs
+          python -m telemetri.html_report sim_logs/sim_433mhz.csv sim_logs/sim_915mhz.csv --out reports/telemetry_report.html
+          test -s reports/telemetry_report.html
+          python -m telemetri.mission_check config/example_mission.csv
       - name: Bench test (fake vehicle -> monitor -> analyze)
         run: DUR=10 bash scripts/bench_test.sh
       - uses: actions/upload-artifact@v4
